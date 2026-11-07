@@ -34,7 +34,12 @@ The backend is organized by business feature. When a feature is implemented, it 
 
 ```text
 com.github.ppj789.booking/
-├── <feature>/
+├── branch/
+│   ├── infrastructure/  local-profile demo initialization
+│   └── persistence/     Branch JPA entity and Spring Data repository
+├── identity/
+│   └── persistence/     account/setup JPA entities and lifecycle enums
+├── <future-feature>/
 │   ├── api/             HTTP controllers and transport models
 │   ├── application/     use cases, orchestration, and ports
 │   ├── domain/          business rules and domain types
@@ -47,3 +52,7 @@ com.github.ppj789.booking/
 This avoids a global `controllers/`, `services/`, and `repositories/` structure where one feature is spread across unrelated top-level folders.
 
 `platform/` contains cross-cutting runtime support and must not own product behaviour. Feature packages are created only when their delivery ticket introduces real code.
+
+Flyway owns schema changes. JPA entities map the implemented tables and Hibernate runs with `ddl-auto=validate`; Hibernate does not create or mutate the schema. The local demo initializer uses `BranchRepository`, while isolated tests mock that repository and require no database.
+
+Lombok handles mechanical constructors and accessors. Spring collaborators use generated required-argument constructors, and JPA entities use protected generated no-argument constructors plus getters. Builders, factories, setters, and logging annotations may be used where the model calls for them; `@Data` is not used on domain or persistence types.

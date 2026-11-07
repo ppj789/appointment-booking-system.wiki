@@ -5,3 +5,5 @@ Reviewer-facing documentation is added incrementally as approved work is impleme
 ## Current documentation
 
 - [[Code Structure|Code-Structure]]
+- [[Database Schema|Database-Schema]]
+- [[Frontend Styling|Frontend-Styling]]
