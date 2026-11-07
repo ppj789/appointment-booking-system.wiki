@@ -1,1 +1,7 @@
-Welcome to the appointment-booking-system wiki!
+# Appointment Booking System
+
+Reviewer-facing documentation is added incrementally as approved work is implemented and verified.
+
+## Current documentation
+
+- [[Code Structure|Code-Structure]]
