@@ -41,7 +41,12 @@ com.github.ppj789.booking/
 ├── calendar/
 │   └── persistence/     shared Reservation and Availability Block mappings
 ├── identity/
-│   └── persistence/     account/setup JPA entities and lifecycle enums
+│   ├── config/          identity and security policy configuration
+│   ├── controller/      session/setup HTTP endpoints and allow-listed DTOs
+│   ├── exception/       identity application failures
+│   ├── persistence/     account/setup JPA entities and repositories
+│   ├── security/        authenticated principal, rate limiting, and session support
+│   └── service/         login and credential-setup use cases
 ├── invitation/
 │   └── persistence/     Invitation JPA entity and lifecycle enum
 ├── <future-feature>/
@@ -51,14 +56,16 @@ com.github.ppj789.booking/
 │   └── infrastructure/  persistence and external adapters
 ├── platform/
 │   ├── bootstrap/       single local-profile demo-data initializer
-│   └── security/        current application-wide security configuration
+│   ├── openapi/         generated API metadata and security-scheme descriptions
+│   ├── security/        application-wide Spring Security configuration
+│   └── web/             global RFC 9457 Problem Details mapping
 └── AppointmentBookingApiApplication.java
 ```
 
 This avoids a global `controllers/`, `services/`, and `repositories/` structure where one feature is spread across unrelated top-level folders.
 
-`platform/` contains cross-cutting runtime support and must not own product behaviour. Feature packages are created only when their delivery ticket introduces real code.
+`platform/` contains cross-cutting runtime support and must not own product behaviour. Feature packages are created only when their delivery ticket introduces real code. Feature exceptions remain with their owning feature; the platform-level advice maps known failures to one safe RFC 9457 response contract.
 
-Flyway owns schema changes. JPA entities map all implemented tables and Hibernate runs with `ddl-auto=validate`; Hibernate does not create or mutate the schema. Repositories appear only when an implemented use case needs them. The single local demo initializer currently uses `BranchRepository` for synthetic reference data, while its isolated test mocks that repository and requires no database.
+Flyway owns schema changes. JPA entities map all implemented tables and Hibernate runs with `ddl-auto=validate`; Hibernate does not create or mutate the schema. Repositories appear only when an implemented use case needs them. The single local demo initializer creates synthetic Branch and Admin data only under the `local` profile; its isolated test mocks collaborators and requires no database.
 
 Lombok handles mechanical constructors and accessors. Spring collaborators use generated required-argument constructors, and JPA entities use protected generated no-argument constructors plus getters. Builders, factories, setters, and logging annotations may be used where the model calls for them; `@Data` is not used on domain or persistence types.
