@@ -37,18 +37,20 @@ com.github.ppj789.booking/
 ├── appointment/
 │   └── persistence/     immutable Appointment JPA entity
 ├── branch/
-│   └── persistence/     Branch JPA entity and Spring Data repository
+│   ├── controller/      Admin Branch-list endpoint and response
+│   ├── persistence/     Branch JPA entity and Spring Data repository
+│   └── service/         authorised read-only Branch query
 ├── calendar/
 │   └── persistence/     shared Reservation and Availability Block mappings
 ├── identity/
 │   ├── config/          identity and security policy configuration
-│   ├── controller/      session/setup HTTP endpoints and allow-listed DTOs
+│   ├── controller/      session, setup, and Admin Staff HTTP boundaries
 │   ├── exception/       identity application failures
 │   ├── persistence/     account/setup JPA entities and repositories
 │   ├── security/        authenticated principal, rate limiting, and session support
-│   └── service/         login and credential-setup use cases
+│   └── service/         login, credential setup, and Staff-management use cases
 ├── invitation/
-│   └── persistence/     Invitation JPA entity and lifecycle enum
+│   └── persistence/     Invitation JPA entity, lifecycle enum, and blocker query
 ├── <future-feature>/
 │   ├── api/             HTTP controllers and transport models
 │   ├── application/     use cases, orchestration, and ports
