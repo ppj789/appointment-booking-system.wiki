@@ -13,11 +13,13 @@ The response separates:
 
 The Staff projection intentionally excludes credential data, setup capabilities, Guest email addresses, Invitation tokens, request fingerprints, idempotency keys, and internal Branch/account identifiers.
 
+Each calendar operation revalidates the current account state from persistence. A Staff deactivation therefore blocks calendar reads and mutations even when an older authenticated session still exists.
+
 ## Availability Block lifecycle
 
 An active Staff User can create a block with `POST /api/v1/me/availability-blocks`. Both boundaries must be future UTC instants, ordered, and aligned to the 15-minute grid. No label or reason is stored in the MVP.
 
-Creation inserts the existing shared `calendar_reservation` occupancy followed by its `availability_block` subtype in one transaction. Appointments and blocks therefore use the same PostgreSQL exclusion constraint. Adjacent half-open intervals are valid; an overlap race returns the stable RFC 9457 problem code `CALENDAR_CONFLICT`.
+Creation inserts the existing shared `calendar_reservation` occupancy followed by its `availability_block` subtype in one transaction. Appointments and blocks therefore use the same PostgreSQL exclusion constraint. Adjacent half-open intervals are valid; an overlap race from that named constraint returns the stable RFC 9457 problem code `CALENDAR_CONFLICT`. Other integrity failures are not reclassified as calendar conflicts.
 
 `DELETE /api/v1/me/availability-blocks/{blockId}` removes only an owned block that has not started. Missing and cross-owner identifiers share the same `BLOCK_NOT_FOUND` response. A block that has started is retained and returns `BLOCK_NOT_REMOVABLE`.
 
@@ -33,4 +35,4 @@ Springdoc generates the detailed request, response, validation, and security con
 
 ## Verification boundary
 
-Independent Java 25 Maven verification passed 38 focused tests, packaged the executable JAR, and reported zero Checkstyle violations on 9 November 2026. These tests isolate controller, policy, service, ownership, projection, conflict-translation, and Problem Details behaviour with mocked persistence. They do not require PostgreSQL or another service. Manual Compose/Swagger verification of real Availability Block writes remains pending.
+Independent Java 25 Maven verification passed 41 focused tests, packaged the executable JAR, and reported zero Checkstyle violations on 9 November 2026. These tests isolate controller, policy, service, ownership, projection, constraint-specific conflict translation, and Problem Details behaviour with mocked persistence. A mocked MVC test exercises real JSON validation and exception advice without PostgreSQL or another service. Manual Compose/Swagger verification of real Availability Block writes remains pending.
