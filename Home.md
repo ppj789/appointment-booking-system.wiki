@@ -9,5 +9,6 @@ Reviewer-facing documentation is added incrementally as approved work is impleme
 - [[Identity and Staff Administration|Identity-and-Staff-Administration]]
 - [[Staff Calendar and Availability|Staff-Calendar-and-Availability]]
 - [[Staff Invitation Lifecycle|Staff-Invitation-Lifecycle]]
+- [[Guest Invitation and Availability|Guest-Invitation-and-Availability]]
 - [[Frontend Styling|Frontend-Styling]]
 - [[Future Roadmap|Future-Roadmap]]

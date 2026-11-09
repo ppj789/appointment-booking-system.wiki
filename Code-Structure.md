@@ -53,10 +53,10 @@ com.github.ppj789.booking/
 │   ├── security/        authenticated principal, rate limiting, and session support
 │   └── service/         login, credential setup, and Staff-management use cases
 ├── invitation/
-│   ├── controller/      private Staff Invitation commands and allow-listed responses
-│   ├── exception/       safe validation, ownership, and lifecycle failures
-│   ├── persistence/     Invitation JPA entity, lifecycle enum, and locked repository queries
-│   └── service/         input policy, capability issuance, and lifecycle orchestration
+│   ├── controller/      private Staff commands plus public allow-listed Guest reads
+│   ├── exception/       safe validation, ownership, capability, and lifecycle failures
+│   ├── persistence/     Invitation mapping plus owner-lock and token-hash queries
+│   └── service/         lifecycle orchestration and privacy-safe availability policy
 ├── <future-feature>/
 │   ├── api/             HTTP controllers and transport models
 │   ├── application/     use cases, orchestration, and ports

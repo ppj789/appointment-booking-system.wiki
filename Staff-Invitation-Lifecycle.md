@@ -44,4 +44,4 @@ No automated test requires PostgreSQL or another application service. Manual aut
 
 ## Current boundary
 
-This increment does not expose the Invitation to a Guest, calculate public availability, create an Appointment, consume an Invitation, send email, or implement the Angular Staff experience. Those behaviours remain in later tickets.
+The active capability can now expose approved Guest context and privacy-safe availability through the Ticket 9 read boundary. Appointment creation, Invitation consumption, email delivery, and the Angular Staff/Guest experiences remain later work.

@@ -1,0 +1,40 @@
+# Guest Invitation and Availability
+
+Ticket 9 adds the read-only public boundary used by a Guest who possesses an active Invitation capability. Possession grants access only to that Invitation's approved context and the fixed Staff calendar's selectable intervals; it does not create an account, authenticate a Staff session, or permit a booking yet.
+
+## Guest API
+
+Both endpoints require the raw capability in `X-Invitation-Token` and respond with `Cache-Control: no-store`:
+
+- `GET /api/v1/guest/invitation` returns appointment purpose, host and Guest display names, supported durations, the Staff-selected default, and public Branch context.
+- `GET /api/v1/guest/availability` returns selectable UTC start/end pairs for one supported duration and a bounded window.
+
+The Branch response contains its public code, name, display address, and IANA timezone. The Guest response does not include Guest email, internal account/Branch identifiers, token/hash, Invitation lifecycle state, or Staff credentials.
+
+Unknown, malformed, revoked, and consumed capabilities use the same `404 INVITATION_UNAVAILABLE` Problem Detail. The raw value is bounded, hashed with SHA-256, and resolved only against an `ACTIVE` Invitation whose Staff account and Branch remain active. The capability is never logged or persisted in plaintext.
+
+## Availability rules
+
+- Duration must be 15, 30, 45, 60, 120, or 240 minutes.
+- Candidate starts use a 15-minute UTC grid and are strictly after authoritative backend time.
+- A past `from` value clamps to backend time; the first returned boundary is the next selectable grid point.
+- `days` is between 1 and 14, and every result is capped by the rolling `now + 14 days` horizon.
+- The complete half-open interval `[start,end)` must be free. A start is removed when any later part of its duration overlaps calendar occupancy.
+- Adjacent intervals remain selectable because an interval ending exactly when occupancy begins does not overlap.
+- There is no operating-hours policy: the 24-hour calendar is available except for existing Reservations.
+
+The repository query reads only Reservation intervals overlapping the requested window. The response maps them to anonymous occupancy before calculating slots and never exposes whether the missing time is an Appointment or private Availability Block.
+
+Availability is advisory. Ticket 10 must revalidate the capability, duration, horizon and complete interval inside the authoritative Appointment transaction before committing occupancy.
+
+## Abuse controls
+
+Guest Invitation and availability reads use separate bounded in-memory fixed-window limits. Invitation-context reads are keyed from the request source; availability combines the capability and request source before hashing so one valid Invitation cannot consume another Invitation's allowance. Defaults are 30 Invitation-context reads per five minutes and 120 availability reads per minute. Keys are not logged or retained as analytics, and limits reset when the single supported application instance restarts.
+
+## Verification evidence
+
+Java 25 Maven verification completed on 2026-11-09 with 63 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover horizon/alignment boundaries, supported inputs, complete-duration overlap removal, half-open adjacency, generic unusable-capability failure, safe Branch/Staff projection, source-keyed rate-limit calls, no-store responses, and response-field privacy. PostgreSQL and another application service were not required.
+
+## Current boundary
+
+This increment does not create a Calendar Reservation or Appointment, consume the Invitation, return simulated confirmation, or implement the Angular Guest journey. Those behaviours remain in Tickets 10 and 15.
