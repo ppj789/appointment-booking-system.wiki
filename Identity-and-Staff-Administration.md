@@ -62,4 +62,4 @@ Springdoc generates the detailed OpenAPI contract from the implemented controlle
 
 ## Verification boundary
 
-The backend's independent Maven verification compiles the application, runs focused service/controller tests, packages the executable JAR, and applies Checkstyle. The automated suite mocks persistence and does not require PostgreSQL, Angular, or another service. The assembled Compose journey remains a separate manual verification step.
+The backend's independent Maven verification compiles the application, runs focused service/controller tests, packages the executable JAR, and applies Checkstyle. The automated suite mocks persistence and does not require PostgreSQL, Angular, or another service. The developer manually confirmed the assembled local Compose/Swagger identity, account-setup, and Admin Staff-management behaviour on 9 November 2026.

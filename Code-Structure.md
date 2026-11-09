@@ -41,7 +41,10 @@ com.github.ppj789.booking/
 │   ├── persistence/     Branch JPA entity and Spring Data repository
 │   └── service/         authorised read-only Branch query
 ├── calendar/
-│   └── persistence/     shared Reservation and Availability Block mappings
+│   ├── controller/      private Staff calendar and Availability Block HTTP boundary
+│   ├── exception/       safe interval, conflict, and block-lifecycle failures
+│   ├── persistence/     shared Reservation and Availability Block mappings/repositories
+│   └── service/         Staff ownership, interval policy, and calendar orchestration
 ├── identity/
 │   ├── config/          identity and security policy configuration
 │   ├── controller/      session, setup, and Admin Staff HTTP boundaries
