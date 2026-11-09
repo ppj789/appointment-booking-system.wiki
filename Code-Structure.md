@@ -53,7 +53,10 @@ com.github.ppj789.booking/
 │   ├── security/        authenticated principal, rate limiting, and session support
 │   └── service/         login, credential setup, and Staff-management use cases
 ├── invitation/
-│   └── persistence/     Invitation JPA entity, lifecycle enum, and blocker query
+│   ├── controller/      private Staff Invitation commands and allow-listed responses
+│   ├── exception/       safe validation, ownership, and lifecycle failures
+│   ├── persistence/     Invitation JPA entity, lifecycle enum, and locked repository queries
+│   └── service/         input policy, capability issuance, and lifecycle orchestration
 ├── <future-feature>/
 │   ├── api/             HTTP controllers and transport models
 │   ├── application/     use cases, orchestration, and ports
@@ -70,6 +73,8 @@ com.github.ppj789.booking/
 This avoids a global `controllers/`, `services/`, and `repositories/` structure where one feature is spread across unrelated top-level folders.
 
 `platform/` contains cross-cutting runtime support and must not own product behaviour. Feature packages are created only when their delivery ticket introduces real code. Feature exceptions remain with their owning feature; the platform-level advice maps known failures to one safe RFC 9457 response contract.
+
+The global advice is the logging boundary for known business failures. It produces one structured line containing status, stable problem code, HTTP method, and request path; authentication, authorization, and rate-limit rejections use `WARN`, while ordinary validation, not-found, and conflict outcomes use `INFO`. An outer request filter logs exceptions that escape the request chain at `ERROR` with a server-side stack trace, then rethrows them so Spring retains its correct framework error handling. Request bodies, credentials, cookies, personal content, and raw capabilities are not deliberately written to these application logs.
 
 Flyway owns schema changes. JPA entities map all implemented tables and Hibernate runs with `ddl-auto=validate`; Hibernate does not create or mutate the schema. Repositories appear only when an implemented use case needs them. The single local demo initializer creates synthetic Branch and Admin data only under the `local` profile; its isolated test mocks collaborators and requires no database.
 

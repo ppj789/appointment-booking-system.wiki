@@ -35,4 +35,4 @@ Springdoc generates the detailed request, response, validation, and security con
 
 ## Verification boundary
 
-Independent Java 25 Maven verification passed 41 focused tests, packaged the executable JAR, and reported zero Checkstyle violations on 9 November 2026. These tests isolate controller, policy, service, ownership, projection, constraint-specific conflict translation, and Problem Details behaviour with mocked persistence. A mocked MVC test exercises real JSON validation and exception advice without PostgreSQL or another service. Manual Compose/Swagger verification of real Availability Block writes remains pending.
+Independent Java 25 Maven verification passed 41 focused tests, packaged the executable JAR, and reported zero Checkstyle violations on 9 November 2026. These tests isolate controller, policy, service, ownership, projection, constraint-specific conflict translation, and Problem Details behaviour with mocked persistence. A mocked MVC test exercises real JSON validation and exception advice without PostgreSQL or another service. The developer subsequently confirmed the Ticket 7 manual verification was completed on 9 November 2026.

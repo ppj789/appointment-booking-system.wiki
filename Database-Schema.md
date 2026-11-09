@@ -81,7 +81,7 @@ erDiagram
 
 Demo rows are deliberately excluded from Flyway. When the Spring `local` profile is active, an idempotent application initializer adds `JHB-DEMO` and `CPT-DEMO`. Their names and addresses are intentionally synthetic and are not presented as real Capitec locations. Both use `Africa/Johannesburg` for physical appointment-time display.
 
-The `V3` tables are intentionally not pre-populated yet. Invitations, Reservations, Blocks, and Appointments require Staff identity and booking behaviour that are delivered in later tickets. A coherent local demonstration scenario can be added to the same generic initializer after those use cases exist, without bypassing them now.
+The `V3` tables are intentionally not pre-populated. Staff create Invitations and Availability Blocks through authenticated use cases; the application does not bypass those ownership and validation boundaries by inserting demonstration transactions at startup. Appointments remain empty until Guest confirmation is implemented.
 
 Production must not activate the `local` profile and requires controlled provisioning of real Branch reference data rather than assessment data.
 
@@ -93,4 +93,4 @@ The implemented `V3` migration intentionally contains only one product-independe
 
 ## Current boundary
 
-This increment provides persistence structures only. Invitation lifecycle, availability calculation, booking transactions, idempotent replay behaviour, authentication/authorization, Staff calendar commands, and frontend behaviour are not yet implemented.
+The schema now supports implemented authentication/authorization, Staff calendar commands, Availability Blocks, and the Staff Invitation lifecycle. Guest-safe availability, booking transactions, Invitation consumption, idempotent replay behaviour, and the corresponding frontend journeys are not yet implemented.
