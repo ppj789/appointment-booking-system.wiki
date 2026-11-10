@@ -5,7 +5,7 @@ An active Staff User can prepare and activate a single-use Invitation for one Gu
 ## Lifecycle
 
 ```text
-DRAFT --activate--> ACTIVE --book (future ticket)--> CONSUMED
+DRAFT --activate--> ACTIVE --book--> CONSUMED
                          \
                           --revoke--> REVOKED
 ```
@@ -34,7 +34,7 @@ Activation generates 32 cryptographically secure random bytes and encodes them a
 
 Only the SHA-256 token hash is persisted. The raw value is not an entity field and secret-bearing internal result objects redact it from their string representation. Invitation responses use `Cache-Control: no-store`, and no later retrieval endpoint exists.
 
-The activation and revocation commands lock the owned Invitation row before checking and changing state. This prevents two concurrent commands from both completing from the same lifecycle state. The existing schema also limits an Invitation to at most one Appointment; the atomic Guest booking transaction is delivered by a later ticket.
+The activation and revocation commands lock the owned Invitation row before checking and changing state. This prevents two concurrent commands from both completing from the same lifecycle state. The booking command also locks the capability row, and the schema limits an Invitation to at most one Appointment.
 
 ## Verification evidence
 
@@ -44,4 +44,4 @@ No automated test requires PostgreSQL or another application service. Manual aut
 
 ## Current boundary
 
-The active capability can now expose approved Guest context and privacy-safe availability through the Ticket 9 read boundary. Appointment creation, Invitation consumption, email delivery, and the Angular Staff/Guest experiences remain later work.
+The active capability exposes approved Guest context and privacy-safe availability through the Ticket 9 read boundary, then may create exactly one Appointment through the Ticket 10 confirmation command. Email delivery and the Angular Staff/Guest experiences remain later work.

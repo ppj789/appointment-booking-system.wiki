@@ -35,7 +35,10 @@ The backend is organized by business feature. When a feature is implemented, it 
 ```text
 com.github.ppj789.booking/
 ├── appointment/
-│   └── persistence/     immutable Appointment JPA entity
+│   ├── controller/      public confirmation command and allow-listed response
+│   ├── exception/       safe slot, horizon, duration, and idempotency failures
+│   ├── persistence/     immutable Appointment mapping and repository
+│   └── service/         booking policy, reference generation, and atomic orchestration
 ├── branch/
 │   ├── controller/      Admin Branch-list endpoint and response
 │   ├── persistence/     Branch JPA entity and Spring Data repository

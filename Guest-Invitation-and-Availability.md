@@ -1,6 +1,6 @@
 # Guest Invitation and Availability
 
-Ticket 9 adds the read-only public boundary used by a Guest who possesses an active Invitation capability. Possession grants access only to that Invitation's approved context and the fixed Staff calendar's selectable intervals; it does not create an account, authenticate a Staff session, or permit a booking yet.
+Ticket 9 adds the read-only public boundary used by a Guest who possesses an active Invitation capability. Possession grants access only to that Invitation's approved context and the fixed Staff calendar's selectable intervals; it does not create an account or authenticate a Staff session. Ticket 10 now uses the same capability to confirm one selected Appointment.
 
 ## Guest API
 
@@ -25,7 +25,7 @@ Unknown, malformed, revoked, and consumed capabilities use the same `404 INVITAT
 
 The repository query reads only Reservation intervals overlapping the requested window. The response maps them to anonymous occupancy before calculating slots and never exposes whether the missing time is an Appointment or private Availability Block.
 
-Availability is advisory. Ticket 10 must revalidate the capability, duration, horizon and complete interval inside the authoritative Appointment transaction before committing occupancy.
+Availability is advisory. The Ticket 10 confirmation command revalidates the capability, duration, horizon and complete interval inside the authoritative Appointment transaction before committing occupancy.
 
 ## Abuse controls
 
@@ -37,4 +37,4 @@ Java 25 Maven verification completed on 2026-11-09 with 63 passing isolated test
 
 ## Current boundary
 
-This increment does not create a Calendar Reservation or Appointment, consume the Invitation, return simulated confirmation, or implement the Angular Guest journey. Those behaviours remain in Tickets 10 and 15.
+These read endpoints do not change state. The separate Ticket 10 confirmation command creates the Calendar Reservation and Appointment, consumes the Invitation, and returns simulated confirmation. The Angular Guest journey remains Ticket 15.
