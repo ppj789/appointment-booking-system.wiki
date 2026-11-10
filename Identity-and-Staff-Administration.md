@@ -30,7 +30,7 @@ PENDING_SETUP -> ACTIVE -> DEACTIVATED
       +-------------------------+
 ```
 
-Initial setup accepts a 12–128 character password, stores only an adaptive password hash, consumes the one-time capability, and activates the Staff account atomically. Deactivation is permanent in the MVP; records and historical booking facts are never deleted.
+Initial setup accepts a 12–128 character password, stores only an adaptive password hash, consumes the one-time capability, and activates the Staff account atomically. Success returns `204 No Content` and does not create an authenticated session; the new Staff User must sign in. Deactivation is permanent in the MVP; records and historical booking facts are never deleted.
 
 Deactivation is rejected when either of these safe blocker categories exists:
 
@@ -50,16 +50,19 @@ Sessions use HttpOnly, SameSite Lax cookies with ID rotation at login. Authentic
 | Method | Path | Purpose |
 |---|---|---|
 | `POST` | `/api/v1/sessions` | Create an authenticated session. |
-| `DELETE` | `/api/v1/sessions/current` | End the current session. |
+| `GET` | `/api/v1/sessions/current` | Bootstrap the safe current account and Branch context. |
+| `DELETE` | `/api/v1/sessions/current` | Idempotently end the current session. |
 | `GET` | `/api/v1/admin/branches` | List active Branch choices. |
 | `GET` | `/api/v1/admin/staff` | List or Branch-filter Staff. |
 | `POST` | `/api/v1/admin/staff` | Provision pending Staff and return setup once. |
 | `POST` | `/api/v1/admin/staff/{staffId}/setup-replacement` | Replace pending Staff setup. |
 | `POST` | `/api/v1/admin/staff/{staffId}/deactivate` | Soft-deactivate eligible Staff. |
-| `POST` | `/api/v1/account-setup` | Set the initial Staff password. |
+| `POST` | `/api/v1/account-setup` | Set the initial Staff password without signing in. |
 
 Springdoc generates the detailed OpenAPI contract from the implemented controllers, validation constraints, response types, and focused annotations.
 
 ## Verification boundary
 
 The backend's independent Maven verification compiles the application, runs focused service/controller tests, packages the executable JAR, and applies Checkstyle. The automated suite mocks persistence and does not require PostgreSQL, Angular, or another service. The developer manually confirmed the assembled local Compose/Swagger identity, account-setup, and Admin Staff-management behaviour on 9 November 2026.
+
+The 10 November frontend-handoff verification covered safe current-session context, unauthenticated logout handling, and the non-authenticating account-setup response as part of 86 passing isolated backend tests with zero Checkstyle violations.
