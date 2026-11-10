@@ -32,9 +32,11 @@ The request fingerprint covers the fixed Invitation identifier, UTC start, and d
 
 The service checks for an earlier result both before and after taking the Invitation lock. This allows a concurrent identical retry that waited for the first transaction to replay the committed Appointment instead of failing because the Invitation has become consumed. Database uniqueness remains the final protection for Idempotency Key and one-Appointment-per-Invitation races.
 
+Confirmation attempts are limited to 10 per capability per minute by default. The in-memory limiter derives its key from the capability without retaining or logging the raw value. Exceeding the limit returns safe `429 RATE_LIMITED` Problem Details; distributed limiting remains a scaling concern rather than MVP infrastructure.
+
 ## Verification evidence
 
-Java 25 Maven verification completed on 2026-11-10 with 76 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover supported interval calculation, horizon and grid rejection, ordered persistence and Invitation consumption, generic unavailable capability handling, authoritative conflict translation, same-command replay, changed-command key rejection, the after-lock concurrent-retry path, no-store responses, and new-versus-replayed HTTP status semantics.
+Java 25 Maven verification completed on 2026-11-10 with 81 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover supported interval calculation, horizon and grid rejection, ordered persistence and Invitation consumption, generic unavailable capability handling, authoritative conflict translation, same-command replay, changed-command key rejection, the after-lock concurrent-retry path, no-store responses, rate-limit delegation, and new-versus-replayed HTTP status semantics.
 
 The tests use mocked repositories and MockMvc; they do not require PostgreSQL, the frontend, or another service. Real exclusion-constraint, rollback, Flyway, and assembled booking evidence remains part of the later manual Compose walkthrough.
 

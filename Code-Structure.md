@@ -68,8 +68,8 @@ com.github.ppj789.booking/
 ├── platform/
 │   ├── bootstrap/       single local-profile demo-data initializer
 │   ├── openapi/         generated API metadata and security-scheme descriptions
-│   ├── security/        application-wide Spring Security configuration
-│   └── web/             global RFC 9457 Problem Details mapping
+│   ├── security/        application-wide policy and safe security error responses
+│   └── web/             correlation, request observability and RFC 9457 mapping
 └── AppointmentBookingApiApplication.java
 ```
 
@@ -77,7 +77,7 @@ This avoids a global `controllers/`, `services/`, and `repositories/` structure 
 
 `platform/` contains cross-cutting runtime support and must not own product behaviour. Feature packages are created only when their delivery ticket introduces real code. Feature exceptions remain with their owning feature; the platform-level advice maps known failures to one safe RFC 9457 response contract.
 
-The global advice is the logging boundary for known business failures. It produces one structured line containing status, stable problem code, HTTP method, and request path; authentication, authorization, and rate-limit rejections use `WARN`, while ordinary validation, not-found, and conflict outcomes use `INFO`. An outer request filter logs exceptions that escape the request chain at `ERROR` with a server-side stack trace, then rethrows them so Spring retains its correct framework error handling. Request bodies, credentials, cookies, personal content, and raw capabilities are not deliberately written to these application logs.
+The global advice is the logging boundary for known business failures. It produces one structured record containing correlation ID, status, stable problem code, HTTP method, and safe request path; authentication, authorization, and rate-limit rejections use `WARN`, while ordinary validation, not-found, and conflict outcomes use `INFO`. An outer request filter records every completion and logs exceptions that escape the request chain at `ERROR` with a server-side stack trace, then rethrows them so Spring retains its correct framework error handling. Request and response bodies, query strings, credentials, cookies, session identifiers, personal content, and raw capabilities are excluded from these application logs.
 
 Flyway owns schema changes. JPA entities map all implemented tables and Hibernate runs with `ddl-auto=validate`; Hibernate does not create or mutate the schema. Repositories appear only when an implemented use case needs them. The single local demo initializer creates synthetic Branch and Admin data only under the `local` profile; its isolated test mocks collaborators and requires no database.
 
