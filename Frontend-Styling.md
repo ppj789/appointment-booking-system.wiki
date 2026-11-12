@@ -4,15 +4,28 @@ The Angular frontend uses mobile-first composition with centralized design decis
 
 ## Sources of truth
 
-| Concern                          | Location                                | Responsibility                                                            |
-| -------------------------------- | --------------------------------------- | ------------------------------------------------------------------------- |
-| Material theme and design tokens | `frontend/src/_theme.scss`              | Brand colours, typography, surfaces, shape, spacing, and content width    |
-| Responsive boundaries            | `frontend/src/styles/_breakpoints.scss` | Shared `medium-up` and `expanded-up` Sass mixins                          |
-| Document defaults                | `frontend/src/styles.scss`              | Page background, base typography, box sizing, and focus treatment         |
-| Component styles                 | Component `.scss` files                 | Layout and presentation unique to that component                          |
-| Repeated presentation            | `frontend/src/app/shared/ui/`           | Reusable Material-based UI introduced when more than one feature needs it |
+| Concern                          | Location                                | Responsibility                                                                        |
+| -------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------- |
+| Material theme and design tokens | `frontend/src/_theme.scss`              | Brand colours, typography, surfaces, shape, spacing, and content width                |
+| Responsive boundaries            | `frontend/src/styles/_breakpoints.scss` | Shared `medium-up` and `expanded-up` Sass mixins                                      |
+| Document defaults                | `frontend/src/styles.scss`              | Page background, base typography, focus treatment, and repeated page/card composition |
+| Component styles                 | Component `.scss` files                 | Layout and presentation unique to that component                                      |
+| Repeated presentation            | `frontend/src/app/shared/ui/`           | Reusable Material-based UI introduced when more than one feature needs it             |
 
 Feature styles use semantic tokens such as `--app-color-primary` and `--app-color-muted`; they do not repeat literal brand colours. Changing the palette in `_theme.scss` updates Angular Material and application-owned presentation together.
+
+## Colour direction
+
+The implemented visual direction is deliberately restrained:
+
+- White is the primary surface colour.
+- Blue identifies the brand, navigation, and primary actions.
+- Pale blue separates the application from white content surfaces.
+- Error colours remain semantic rather than being replaced with brand blue.
+
+The login page applies this direction as one focused white sign-in card on the pale-blue page background. All palette values remain centralized in `_theme.scss`; the login component references semantic tokens rather than owning a separate palette.
+
+Typography uses a locally available system stack led by Segoe UI. This provides softer, more comfortable letterforms without adding a remote font request or bundled font asset, and Angular Material plus application-owned text use the same centralized family.
 
 ## Mobile-first layout
 
@@ -46,8 +59,10 @@ Standalone Angular components remain composable. A routed journey imports featur
 
 - Feature-specific presentation remains inside the owning feature.
 - Application shell and navigation remain under `layout/`.
-- A component moves to `shared/ui/` after at least two real consumers require the same presentation and behaviour.
+- A component moves to `shared/ui/` when multiple routes require the same presentation and behaviour.
 - Shared components consume theme tokens and Angular Material rather than exposing a separate visual language.
+
+The authenticated shell now uses shared loading, error, and empty states. Login and sign-out failures present the backend's safe message and correlation reference through the same error component; feature pages use the same empty-state presentation instead of inventing screen-specific variants.
 
 ## Tables
 

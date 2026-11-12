@@ -8,13 +8,16 @@ Angular uses standalone components and lazy-loaded feature routes:
 
 ```text
 frontend/src/app/
-├── core/          application-wide configuration
+├── core/
+│   ├── auth/      typed session API, state, models and route guards
+│   ├── http/      correlation and safe API-error handling
+│   └── time/      Branch-timezone presentation
 ├── layout/        application shell and page frame
 ├── features/
-│   └── foundation/
-│       ├── components/
-│       ├── models/
-│       └── pages/
+│   ├── admin/     protected Admin route shell
+│   ├── auth/      public login page
+│   └── staff/     protected Staff route shell
+├── shared/ui/     shared loading, error and empty states
 ├── app.config.ts
 └── app.routes.ts
 ```
@@ -22,9 +25,9 @@ frontend/src/app/
 - `core/` owns application-wide concerns that should have one instance.
 - `layout/` owns the frame around routed pages.
 - `features/` owns feature-specific pages, components, models, routes, and API access.
-- Reusable code moves to `shared/` only after more than one feature needs it; empty placeholder folders are not retained.
+- Reusable code moves to `shared/` when multiple routes need one consistent presentation or behaviour; empty placeholder folders are not retained.
 
-The current foundation page is lazy-loaded through the application shell and uses a feature-owned layer-card component.
+The login page and authenticated Admin/Staff shells are lazy-loaded. Guards restore the server-managed session before private navigation and redirect an authenticated account to its matching workflow without treating frontend routing as the authorization boundary.
 
 Frontend styling follows the same ownership rule. Platform tokens and responsive boundaries are centralized, component files own their unique layouts, and repeated presentation moves into `shared/ui/` only when real features need it. See [Frontend Styling](Frontend-Styling).
 
