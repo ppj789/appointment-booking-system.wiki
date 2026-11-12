@@ -66,6 +66,6 @@ The authenticated shell now uses shared loading, error, and empty states. Login 
 
 ## Tables
 
-Features should not independently style raw tables. When the first reusable data-table requirement is implemented, a Material-based table component will be added under `shared/ui/`. It will own common header, cell spacing, loading, empty, pagination, accessibility, and responsive behaviour. Features will provide data and column definitions without creating competing table designs.
+Features do not independently style raw tables. The first concrete table requirement establishes shared `.app-data-table` and `.app-secondary-value` presentation in `styles.scss`; the Staff-management feature supplies only its column and action layout. Loading, error, and empty presentation reuse the existing shared UI states.
 
-No generic table component is created before those requirements exist; this avoids an abstraction based on guesses rather than product behaviour.
+The Staff list uses an Angular Material table at expanded widths and equivalent semantic cards on small screens, avoiding page-level horizontal scrolling. A generic configurable table component is still deferred until a second feature proves which behaviour is genuinely reusable; this avoids an abstraction based on one dataset.

@@ -13,5 +13,6 @@ Reviewer-facing documentation is added incrementally as approved work is impleme
 - [[Atomic Appointment Confirmation|Atomic-Appointment-Confirmation]]
 - [[Backend Operability and API Hardening|Backend-Operability-and-API-Hardening]]
 - [[Authenticated Angular Shell|Authenticated-Angular-Shell]]
+- [[Admin Staff Management Experience|Admin-Staff-Management-Experience]]
 - [[Frontend Styling|Frontend-Styling]]
 - [[Future Roadmap|Future-Roadmap]]

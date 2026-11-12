@@ -14,8 +14,8 @@ frontend/src/app/
 │   └── time/      Branch-timezone presentation
 ├── layout/        application shell and page frame
 ├── features/
-│   ├── admin/     protected Admin route shell
-│   ├── auth/      public login page
+│   ├── admin/     Staff-management page, dialogs, API models and state
+│   ├── auth/      public login/account-setup pages and API access
 │   └── staff/     protected Staff route shell
 ├── shared/ui/     shared loading, error and empty states
 ├── app.config.ts
@@ -27,7 +27,7 @@ frontend/src/app/
 - `features/` owns feature-specific pages, components, models, routes, and API access.
 - Reusable code moves to `shared/` when multiple routes need one consistent presentation or behaviour; empty placeholder folders are not retained.
 
-The login page and authenticated Admin/Staff shells are lazy-loaded. Guards restore the server-managed session before private navigation and redirect an authenticated account to its matching workflow without treating frontend routing as the authorization boundary.
+The login, account-setup, Admin Staff-management, and Staff shell pages are lazy-loaded. Guards restore the server-managed session before private navigation and redirect an authenticated account to its matching workflow without treating frontend routing as the authorization boundary. Feature-owned data-access services keep transport models and HTTP paths beside their consuming journey; page-scoped state coordinates loading, filtering, and mutations without becoming a second authorization source.
 
 Frontend styling follows the same ownership rule. Platform tokens and responsive boundaries are centralized, component files own their unique layouts, and repeated presentation moves into `shared/ui/` only when real features need it. See [Frontend Styling](Frontend-Styling).
 
