@@ -62,7 +62,7 @@ Composite foreign keys prevent an Appointment from combining an Invitation and R
 
 ## Database responsibility boundary
 
-PostgreSQL protects relational integrity and invariants that cannot be enforced safely by application pre-checks alone: keys, required relationships, uniqueness, same-Branch/Staff scope, meaningful intervals, and concurrent calendar conflicts. Product policy remains in Java so it has one implementation and one focused test boundary rather than duplicated Java and SQL rules.
+PostgreSQL protects relational integrity and invariants that cannot be enforced safely by application pre-checks alone: keys, required relationships, uniqueness, same-Branch/Staff scope, meaningful intervals, and concurrent calendar conflicts. Product policy remains in Java so it has one implementation rather than duplicated Java and SQL rules.
 
 ## Relationship overview
 
@@ -83,14 +83,8 @@ Demo rows are deliberately excluded from Flyway. When the Spring `local` profile
 
 The `V3` tables are intentionally not pre-populated. Staff create Invitations and Availability Blocks through authenticated use cases, and Appointments appear only after a Guest confirms a valid Invitation. The application does not bypass those ownership and validation boundaries by inserting demonstration transactions at startup.
 
-Production must not activate the `local` profile and requires controlled provisioning of real Branch reference data rather than assessment data.
-
-## Verification evidence
-
-PostgreSQL 18.6 successfully upgraded the existing local schema from `V2` to `V3`; Flyway validated all three migrations and the backend returned healthy. A separately named disposable Compose project then applied the complete `V1` through `V3` chain to an empty database, created all seven domain tables, and reached healthy status. That disposable project and its volume were removed after verification.
-
-The implemented `V3` migration intentionally contains only one product-independent check: an interval must end after it starts. Keys, foreign keys, uniqueness, Branch/Staff scope, and the GiST overlap constraint remain database-owned. Lifecycle, formatting, normalization, duration, and alignment policy are backend responsibilities. No dedicated database or ORM automated suite is included; the developer performs final Compose verification manually.
+Production must not activate the `local` profile and requires controlled provisioning of real Branch reference data.
 
 ## Current boundary
 
-The schema supports the implemented authentication/authorization, Staff calendar, Availability Block, Invitation, Guest-safe availability, atomic booking, Invitation-consumption, and idempotent-replay flows. On 13 November 2026, the clean Compose walkthrough applied the migration chain to an empty database, completed the Admin-to-Guest journey, preserved state across a backend restart, and observed a real stale-slot conflict that left the Invitation usable for another slot.
+The schema supports the implemented authentication/authorization, Staff calendar, Availability Block, Invitation, Guest-safe availability, atomic booking, Invitation-consumption, and idempotent-replay flows.

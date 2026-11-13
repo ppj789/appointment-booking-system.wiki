@@ -1,6 +1,6 @@
 # Atomic Appointment Confirmation
 
-Ticket 10 completes the backend's required booking outcome. A Guest with an active Invitation capability can commit one currently available slot and receive the committed Appointment plus an in-app simulated confirmation.
+A Guest with an active Invitation capability can commit one currently available slot and receive the committed Appointment plus an in-app simulated confirmation.
 
 ## Guest command
 
@@ -34,18 +34,12 @@ The service checks for an earlier result both before and after taking the Invita
 
 Confirmation attempts are limited to 10 per capability per minute by default. The in-memory limiter derives its key from the capability without retaining or logging the raw value. Exceeding the limit returns safe `429 RATE_LIMITED` Problem Details; distributed limiting remains a scaling concern rather than MVP infrastructure.
 
-## Verification evidence
-
-Java 25 Maven verification completed on 2026-11-10 with 81 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover supported interval calculation, horizon and grid rejection, ordered persistence and Invitation consumption, generic unavailable capability handling, authoritative conflict translation, same-command replay, changed-command key rejection, the after-lock concurrent-retry path, no-store responses, rate-limit delegation, and new-versus-replayed HTTP status semantics.
-
-The tests use mocked repositories and MockMvc; they do not require PostgreSQL, the frontend, or another service. Real exclusion-constraint, rollback, Flyway, and assembled booking behaviour is covered separately by the manual Compose walkthrough.
-
 ## Angular confirmation experience
 
 The public Guest page sends the selected UTC start and supported duration with separate Invitation and Idempotency headers. One UUID remains bound to the same command across a service retry, while changing the slot creates a new command identity. A slot conflict removes the stale selection, refreshes anonymous availability, and asks the Guest to choose again.
 
-Only a successful committed response replaces the booking UI with the simulated confirmation. The page shows the non-secret reference, purpose, Staff member, Branch-local interval and public Branch details, and states explicitly that the assessment does not send email or SMS. The consumed raw capability is then discarded from memory.
+Only a successful committed response replaces the booking UI with the simulated confirmation. The page shows the non-secret reference, purpose, Staff member, Branch-local interval and public Branch details, and states explicitly that the product does not send email or SMS. The consumed raw capability is then discarded from memory.
 
 ## Current boundary
 
-The backend and Angular page support the required Appointment commit and simulated-confirmation journey. On 13 November 2026, the developer confirmed the clean assembled Guest journey and backend-restart persistence passed. For the focused rollback check, the Guest loaded a slot before Staff blocked it; confirmation then failed safely as no longer available, while the Invitation remained usable and successfully booked another slot. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP.
+The backend and Angular page support the Appointment commit and simulated-confirmation journey. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP.

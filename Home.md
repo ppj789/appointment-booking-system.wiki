@@ -1,6 +1,6 @@
 # Appointment Booking System
 
-Reviewer-facing documentation is added incrementally as approved work is implemented and verified.
+This wiki documents the product's implemented user journeys, architecture, security boundaries, and planned evolution.
 
 ## Current documentation
 

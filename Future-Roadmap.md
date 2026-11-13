@@ -1,6 +1,6 @@
 # Future Roadmap
 
-This page records credible post-MVP evolution for reviewer and interview discussion. These items are not implemented commitments; the assessment deliberately prioritises one narrow, reliable Branch-booking journey.
+This page records credible post-MVP product evolution. These items are not implemented commitments; the current MVP deliberately prioritises one narrow, reliable Branch-booking journey.
 
 ## Recommended product order
 
@@ -36,13 +36,3 @@ This page records credible post-MVP evolution for reviewer and interview discuss
 - Group booking and participant scheduling.
 - Operational reporting and privacy-aware analytics.
 - Localisation and broader assistive-technology validation.
-
-## Engineering evolution
-
-- Add SpotBugs and a focused PMD ruleset when backend size provides enough signal to tune them responsibly.
-- Define API compatibility and deprecation rules for future web, mobile, and integration consumers.
-- Expand automated security, concurrency, accessibility, recovery, and contract evidence as each related feature is introduced.
-
-## Interview framing
-
-For each improvement, explain the user value, why it was excluded from the assessment MVP, which current boundary supports it, what assumption changes, the largest new security/data/concurrency/operational risk, and the smallest vertical slice that would validate it.

@@ -43,14 +43,6 @@ The protected Staff workspace lists capability-free Invitation summaries as resp
 
 The activation link is not added to the Invitation store, browser storage, logs, or later list responses. Closing the dialog makes it unavailable to the UI; the recovery path is to revoke the active Invitation and create a replacement draft. Status and timestamps remain recoverable through the safe owner-scoped list.
 
-## Verification evidence
-
-The isolated backend verification completed on 2026-11-09 with 54 passing tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover input normalization, duration and email rejection, draft editing, revocation, URL-safe capability generation and redaction, persisted hash versus returned raw value, repeated activation, safe ownership failure, stale-session rejection, RFC 9457 request validation, the one-time fragment response shape, and `no-store` caching.
-
-No automated test requires PostgreSQL or another application service. On 13 November 2026, the developer confirmed the rebuilt authenticated Compose experience passed Invitation draft/edit/activation, one-time link presentation, and revocation testing.
-
-The 10 November frontend-handoff verification added owner-scoped list service/controller coverage, including explicit absence of token, hash, and share-link fields, as part of 86 passing isolated backend tests with zero Checkstyle violations. On 13 November, the isolated Angular suite passed 48 tests across 22 files and the production bundle compiled successfully; coverage includes mocked Invitation transport, lifecycle sorting, one-time activation-result handling, and all four user-facing lifecycle groups remaining visible when empty.
-
 ## Current boundary
 
-The active capability exposes approved Guest context and privacy-safe availability through the Ticket 9 read boundary, then may create exactly one Appointment through the Ticket 10 confirmation command. The Angular Staff Invitation and public Guest booking experiences are implemented and manually verified, including the responsive Draft, Active, Booked, and Revoked grouping. Email delivery remains future work.
+The active capability exposes approved Guest context and privacy-safe availability through the public read boundary, then may create exactly one Appointment through the confirmation command. The Angular Staff Invitation and public Guest booking experiences support the responsive Draft, Active, Booked, and Revoked grouping. Email delivery remains future work.

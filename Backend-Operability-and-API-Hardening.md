@@ -1,6 +1,6 @@
 # Backend Operability and API Hardening
 
-Ticket 11 establishes one safe, diagnosable HTTP boundary for the implemented MVP backend surfaces. It focuses on useful operational evidence without exposing booking, identity, session, or capability data.
+The backend provides one safe, diagnosable HTTP boundary for the implemented MVP surfaces. It supplies useful operational signals without exposing booking, identity, session, or capability data.
 
 ## Correlation and request logs
 
@@ -32,10 +32,6 @@ Spring Security and Nginx provide restrictive content-type, framing, referrer, b
 
 Nginx is the supported public edge in Compose. It overwrites any client-supplied `X-Forwarded-For` chain with the source address it observes, and Spring's native forwarding strategy resolves that trusted value for source-aware controls. A different production proxy topology must establish an equivalent trust boundary instead of accepting arbitrary forwarding headers.
 
-## Verification and limits
+## Current deployment boundary
 
-Java 25 Maven verification completed on 2026-11-10 with 86 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Focused tests cover correlation preservation and replacement, MDC cleanup, safe correlated authentication and authorization failures, stable framework Problem Details, confirmation rate-limit delegation, session restoration, and privacy-safe Invitation listing.
-
-The automated suite remains independent of PostgreSQL and other services. A rebuilt Compose backend subsequently validated Flyway schema version 4 against PostgreSQL 18.6, started successfully, emitted structured JSON request logs, and reached healthy database-aware readiness. Backend, frontend/Nginx, and PostgreSQL became healthy; a public proxied readiness request returned `200`, preserved a supplied correlation ID, and emitted each configured browser-security header once. On 13 November 2026, the developer completed the clean Compose startup, full Admin/Staff/Guest journey, retained-volume backend restart, persistence, and stale-slot rollback walkthrough. Shared rate limiting, distributed sessions, metrics, tracing, alerts, hosted TLS, and production backup/restore remain post-MVP evolution.
-
-Post-review verification on 13 November 2026 passed 90 isolated backend tests, executable JAR packaging, and Checkstyle. It includes saturation/reclamation coverage for the 10,000-window in-memory limiter cap. Distributed rate limiting remains necessary before horizontal API scaling.
+Shared rate limiting, distributed sessions, metrics, tracing, alerts, hosted TLS, and production backup/restore remain post-MVP evolution. Distributed rate limiting and shared sessions are required before horizontal API scaling.

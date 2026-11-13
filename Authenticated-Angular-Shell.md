@@ -1,6 +1,6 @@
 # Authenticated Angular Shell
 
-Ticket 12 replaces the foundation-only screen with the browser session boundary used by the later Admin and Staff experiences. It deliberately provides the application frame and shared behaviour without pre-building Staff management, calendar, Invitation, or Guest booking screens.
+The authenticated shell provides the browser session boundary, application frame, and shared behaviour used by the Admin and Staff experiences.
 
 ## Session flow
 
@@ -21,11 +21,3 @@ The responsive shell uses Angular Material controls, lazy-loaded feature routes,
 Appointment instants remain UTC at the API boundary. The shared date-time utility formats them using the Appointment Branch's controlled IANA timezone and rejects invalid instants; the implemented calendar and confirmation screens use this utility.
 
 The previous external Google Font and Material Symbol links were removed. The frontend no longer depends on third-party font requests that the self-only content-security policy would reject.
-
-## Verification
-
-On 11 November 2026, the isolated Angular suite passed 13 tests across six files. The tests cover typed session requests with a mocked HTTP backend, session restoration and anonymous handling, generic failed login behaviour, logout state, correlation-header creation and preservation, role-route redirects, and Branch-timezone formatting. No backend, PostgreSQL, or other service was required.
-
-The Angular production build also completed successfully. Later increments completed the Admin, Staff, and Guest product journeys; the dedicated final walkthrough still owns clean-checkout and recovery evidence.
-
-On 12 November 2026, the developer confirmed that the Ticket 12 local manual testing passed. The separately delivered Staff-management, calendar, Invitation, and Guest-booking increments were subsequently completed and developer-validated.

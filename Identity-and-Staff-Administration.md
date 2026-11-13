@@ -60,9 +60,3 @@ Sessions use HttpOnly, SameSite Lax cookies with ID rotation at login. Authentic
 | `POST` | `/api/v1/account-setup` | Set the initial Staff password without signing in. |
 
 Springdoc generates the detailed OpenAPI contract from the implemented controllers, validation constraints, response types, and focused annotations.
-
-## Verification boundary
-
-The backend's independent Maven verification compiles the application, runs focused service/controller tests, packages the executable JAR, and applies Checkstyle. The automated suite mocks persistence and does not require PostgreSQL, Angular, or another service. The developer manually confirmed the assembled local Compose/Swagger identity, account-setup, and Admin Staff-management behaviour on 9 November 2026.
-
-The 10 November frontend-handoff verification covered safe current-session context, unauthenticated logout handling, and the non-authenticating account-setup response as part of 86 passing isolated backend tests with zero Checkstyle violations.
