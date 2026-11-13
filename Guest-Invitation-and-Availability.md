@@ -29,11 +29,13 @@ Availability is advisory. The Ticket 10 confirmation command revalidates the cap
 
 ## Abuse controls
 
-Guest Invitation and availability reads use separate bounded in-memory fixed-window limits. Invitation-context reads are keyed from the request source; availability combines the capability and request source before hashing so one valid Invitation cannot consume another Invitation's allowance. Defaults are 30 Invitation-context reads per five minutes and 120 availability reads per minute. Keys are not logged or retained as analytics, and limits reset when the single supported application instance restarts.
+Guest Invitation and availability reads use separate bounded in-memory fixed-window limits. Invitation-context reads are keyed from the request source; availability combines the capability and request source before hashing so one valid Invitation cannot consume another Invitation's allowance. The supported Nginx edge discards client-supplied forwarding chains and sends its observed source address, while Spring resolves that trusted forwarded address before rate-limit keys are derived. Defaults are 30 Invitation-context reads per five minutes and 120 availability reads per minute. The limiter admits at most 10,000 active windows across its scopes, reclaims expired entries before admitting a new key, and rejects a new key while still full. Keys are not logged or retained as analytics, and limits reset when the single supported application instance restarts.
 
 ## Verification evidence
 
 Java 25 Maven verification completed on 2026-11-09 with 63 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover horizon/alignment boundaries, supported inputs, complete-duration overlap removal, half-open adjacency, generic unusable-capability failure, safe Branch/Staff projection, source-keyed rate-limit calls, no-store responses, and response-field privacy. PostgreSQL and another application service were not required.
+
+Post-review verification on 13 November 2026 passed 90 isolated backend tests, executable JAR packaging, and Checkstyle. The added limiter test fills the active-window cap, verifies rejection and retry timing, advances the clock to expiry, and verifies that the expired entries are reclaimed.
 
 ## Angular Guest experience
 
@@ -45,4 +47,4 @@ On 13 November 2026, the isolated Angular suite passed 48 tests across 22 files 
 
 ## Current boundary
 
-These read endpoints do not change state. The Ticket 10 confirmation command creates the Calendar Reservation and Appointment, consumes the Invitation, and returns simulated confirmation. The Angular Guest journey now connects those boundaries; assembled persistence and conflict evidence remains part of the later Compose walkthrough.
+These read endpoints do not change state. The Ticket 10 confirmation command creates the Calendar Reservation and Appointment, consumes the Invitation, and returns simulated confirmation. The Angular Guest journey connects those boundaries and has been developer-validated against the assembled application; clean persistence/restart and contested-conflict evidence remains part of the dedicated Compose walkthrough.

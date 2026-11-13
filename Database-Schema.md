@@ -4,15 +4,15 @@ The backend owns one forward-only Flyway migration chain under `backend/src/main
 
 ## Applied migration baseline
 
-| Version | Purpose |
-|---|---|
-| `V1` | Enables the PostgreSQL `btree_gist` extension required by the later calendar-conflict constraint. |
-| `V2` | Creates the Branch, account, and one-time credential-setup baseline. |
-| `V3` | Creates Invitations, shared Staff-calendar reservations, Availability Blocks, immutable Appointment records, idempotency fields, and authoritative overlap protection. |
+| Version | Purpose                                                                                                                                                                |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `V1`    | Enables the PostgreSQL `btree_gist` extension required by the later calendar-conflict constraint.                                                                      |
+| `V2`    | Creates the Branch, account, and one-time credential-setup baseline.                                                                                                   |
+| `V3`    | Creates Invitations, shared Staff-calendar reservations, Availability Blocks, immutable Appointment records, idempotency fields, and authoritative overlap protection. |
 
 Applied versioned migrations are immutable. Later changes receive a new migration version.
 
-Java persistence mappings exist for all seven domain tables. Hibernate uses `ddl-auto=validate`, so startup checks those mappings without allowing the ORM to create or alter Flyway-owned tables. Repositories and product behaviour are added only when a later use case needs them.
+Java persistence mappings and repositories exist for all seven domain tables. Hibernate uses `ddl-auto=validate`, so startup checks those mappings without allowing the ORM to create or alter Flyway-owned tables. Application services use this model for the implemented identity, calendar, Invitation, availability, and booking flows.
 
 ## Current tables
 
@@ -52,7 +52,7 @@ A PostgreSQL GiST exclusion constraint rejects overlapping intervals for the sam
 
 ### `availability_block`
 
-Specializes a shared Calendar Reservation as private unavailable time. The table intentionally stores no label or reason that could leak through Guest availability. Application behaviour will ensure the referenced Reservation has kind `BLOCK`.
+Specializes a shared Calendar Reservation as private unavailable time. The table intentionally stores no label or reason that could leak through Guest availability. The application ensures the referenced Reservation has kind `BLOCK`.
 
 ### `appointment`
 
@@ -81,7 +81,7 @@ erDiagram
 
 Demo rows are deliberately excluded from Flyway. When the Spring `local` profile is active, an idempotent application initializer adds `JHB-DEMO` and `CPT-DEMO`. Their names and addresses are intentionally synthetic and are not presented as real Capitec locations. Both use `Africa/Johannesburg` for physical appointment-time display.
 
-The `V3` tables are intentionally not pre-populated. Staff create Invitations and Availability Blocks through authenticated use cases; the application does not bypass those ownership and validation boundaries by inserting demonstration transactions at startup. Appointments remain empty until Guest confirmation is implemented.
+The `V3` tables are intentionally not pre-populated. Staff create Invitations and Availability Blocks through authenticated use cases, and Appointments appear only after a Guest confirms a valid Invitation. The application does not bypass those ownership and validation boundaries by inserting demonstration transactions at startup.
 
 Production must not activate the `local` profile and requires controlled provisioning of real Branch reference data rather than assessment data.
 
@@ -93,4 +93,4 @@ The implemented `V3` migration intentionally contains only one product-independe
 
 ## Current boundary
 
-The schema now supports implemented authentication/authorization, Staff calendar commands, Availability Blocks, and the Staff Invitation lifecycle. Guest-safe availability, booking transactions, Invitation consumption, idempotent replay behaviour, and the corresponding frontend journeys are not yet implemented.
+The schema supports the implemented authentication/authorization, Staff calendar, Availability Block, Invitation, Guest-safe availability, atomic booking, Invitation-consumption, and idempotent-replay flows. The developer has exercised the assembled Guest journey; the final clean-checkout, contested-slot, rollback, persistence, and restart evidence remains part of the dedicated Compose walkthrough.

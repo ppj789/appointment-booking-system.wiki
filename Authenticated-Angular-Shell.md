@@ -18,7 +18,7 @@ Typed session models contain only the fields returned by the backend allow-list.
 
 The responsive shell uses Angular Material controls, lazy-loaded feature routes, semantic navigation, a skip link, visible focus, labelled form fields, autocomplete hints, live error/status regions, and mobile-first layout. Shared loading, error, and empty states prevent each feature from inventing a competing presentation. The login experience uses the platform's centralized white-and-blue palette and softer system typography in one focused, responsive sign-in card.
 
-Appointment instants remain UTC at the API boundary. The shared date-time utility formats them using the Appointment Branch's controlled IANA timezone and rejects invalid instants; later calendar and confirmation screens will consume this utility.
+Appointment instants remain UTC at the API boundary. The shared date-time utility formats them using the Appointment Branch's controlled IANA timezone and rejects invalid instants; the implemented calendar and confirmation screens use this utility.
 
 The previous external Google Font and Material Symbol links were removed. The frontend no longer depends on third-party font requests that the self-only content-security policy would reject.
 
@@ -26,6 +26,6 @@ The previous external Google Font and Material Symbol links were removed. The fr
 
 On 11 November 2026, the isolated Angular suite passed 13 tests across six files. The tests cover typed session requests with a mocked HTTP backend, session restoration and anonymous handling, generic failed login behaviour, logout state, correlation-header creation and preservation, role-route redirects, and Branch-timezone formatting. No backend, PostgreSQL, or other service was required.
 
-The Angular production build also completed successfully. The complete product journey remains part of the later assembled-system walkthrough.
+The Angular production build also completed successfully. Later increments completed the Admin, Staff, and Guest product journeys; the dedicated final walkthrough still owns clean-checkout and recovery evidence.
 
-On 12 November 2026, the developer confirmed that the Ticket 12 local manual testing passed. The broader Staff-management, calendar, Invitation, and Guest-booking journeys remain separate frontend increments.
+On 12 November 2026, the developer confirmed that the Ticket 12 local manual testing passed. The separately delivered Staff-management, calendar, Invitation, and Guest-booking increments were subsequently completed and developer-validated.
