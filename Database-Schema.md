@@ -93,4 +93,4 @@ The implemented `V3` migration intentionally contains only one product-independe
 
 ## Current boundary
 
-The schema supports the implemented authentication/authorization, Staff calendar, Availability Block, Invitation, Guest-safe availability, atomic booking, Invitation-consumption, and idempotent-replay flows. The developer has exercised the assembled Guest journey; the final clean-checkout, contested-slot, rollback, persistence, and restart evidence remains part of the dedicated Compose walkthrough.
+The schema supports the implemented authentication/authorization, Staff calendar, Availability Block, Invitation, Guest-safe availability, atomic booking, Invitation-consumption, and idempotent-replay flows. On 13 November 2026, the clean Compose walkthrough applied the migration chain to an empty database, completed the Admin-to-Guest journey, preserved state across a backend restart, and observed a real stale-slot conflict that left the Invitation usable for another slot.

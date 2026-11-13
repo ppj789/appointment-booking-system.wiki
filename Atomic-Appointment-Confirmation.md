@@ -38,7 +38,7 @@ Confirmation attempts are limited to 10 per capability per minute by default. Th
 
 Java 25 Maven verification completed on 2026-11-10 with 81 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover supported interval calculation, horizon and grid rejection, ordered persistence and Invitation consumption, generic unavailable capability handling, authoritative conflict translation, same-command replay, changed-command key rejection, the after-lock concurrent-retry path, no-store responses, rate-limit delegation, and new-versus-replayed HTTP status semantics.
 
-The tests use mocked repositories and MockMvc; they do not require PostgreSQL, the frontend, or another service. Real exclusion-constraint, rollback, Flyway, and assembled booking evidence remains part of the later manual Compose walkthrough.
+The tests use mocked repositories and MockMvc; they do not require PostgreSQL, the frontend, or another service. Real exclusion-constraint, rollback, Flyway, and assembled booking behaviour is covered separately by the manual Compose walkthrough.
 
 ## Angular confirmation experience
 
@@ -48,4 +48,4 @@ Only a successful committed response replaces the booking UI with the simulated 
 
 ## Current boundary
 
-The backend and Angular page now support the required Appointment commit and simulated-confirmation journey. On 13 November 2026, the developer confirmed the assembled Guest booking and confirmation checklist passed manual testing. The broader clean-checkout, persistence, rollback, and database-conflict walkthrough remains Ticket 16 scope. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP.
+The backend and Angular page support the required Appointment commit and simulated-confirmation journey. On 13 November 2026, the developer confirmed the clean assembled Guest journey and backend-restart persistence passed. For the focused rollback check, the Guest loaded a slot before Staff blocked it; confirmation then failed safely as no longer available, while the Invitation remained usable and successfully booked another slot. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP.
