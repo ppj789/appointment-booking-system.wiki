@@ -48,4 +48,4 @@ Only a successful committed response replaces the booking UI with the simulated 
 
 ## Current boundary
 
-The backend and Angular page now support the required Appointment commit and simulated-confirmation journey. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP. Manual assembled-system evidence remains pending.
+The backend and Angular page now support the required Appointment commit and simulated-confirmation journey. On 13 November 2026, the developer confirmed the assembled Guest booking and confirmation checklist passed manual testing. The broader clean-checkout, persistence, rollback, and database-conflict walkthrough remains Ticket 16 scope. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP.

@@ -41,7 +41,7 @@ The public `/book#token=...` route does not require an Admin or Staff session. A
 
 Only returned slots appear. They are grouped and formatted using the Branch's IANA timezone; missing intervals remain anonymous. Changing duration clears stale selection and refetches availability. An unusable capability removes any previously loaded context and controls instead of leaving a dead form visible.
 
-On 13 November 2026, the isolated Angular suite passed 46 tests across 21 files and the production bundle compiled successfully. Ticket 15 coverage verifies fragment removal, header-only capability transport, bounded availability parameters, Branch-time grouping, duration/default state, separate Idempotency Key transport, and stable-key retry. Manual review through rebuilt Compose remains pending.
+On 13 November 2026, the isolated Angular suite passed 48 tests across 22 files and the production bundle compiled successfully. Ticket 15 coverage verifies fragment removal, header-only capability transport, bounded availability parameters, Branch-time grouping, duration/default state, separate Idempotency Key transport, and stable-key retry. The developer confirmed the nine-step assembled Guest journey passed manual testing.
 
 ## Current boundary
 

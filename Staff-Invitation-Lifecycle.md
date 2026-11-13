@@ -53,4 +53,4 @@ The 10 November frontend-handoff verification added owner-scoped list service/co
 
 ## Current boundary
 
-The active capability exposes approved Guest context and privacy-safe availability through the Ticket 9 read boundary, then may create exactly one Appointment through the Ticket 10 confirmation command. The Angular Staff Invitation experience is implemented and manually verified, and the public Angular Guest booking experience is implemented pending manual Compose review. Email delivery remains future work.
+The active capability exposes approved Guest context and privacy-safe availability through the Ticket 9 read boundary, then may create exactly one Appointment through the Ticket 10 confirmation command. The Angular Staff Invitation and public Guest booking experiences are implemented and manually verified, including the responsive Draft, Active, Booked, and Revoked grouping. Email delivery remains future work.
