@@ -40,6 +40,12 @@ Java 25 Maven verification completed on 2026-11-10 with 81 passing isolated test
 
 The tests use mocked repositories and MockMvc; they do not require PostgreSQL, the frontend, or another service. Real exclusion-constraint, rollback, Flyway, and assembled booking evidence remains part of the later manual Compose walkthrough.
 
+## Angular confirmation experience
+
+The public Guest page sends the selected UTC start and supported duration with separate Invitation and Idempotency headers. One UUID remains bound to the same command across a service retry, while changing the slot creates a new command identity. A slot conflict removes the stale selection, refreshes anonymous availability, and asks the Guest to choose again.
+
+Only a successful committed response replaces the booking UI with the simulated confirmation. The page shows the non-secret reference, purpose, Staff member, Branch-local interval and public Branch details, and states explicitly that the assessment does not send email or SMS. The consumed raw capability is then discarded from memory.
+
 ## Current boundary
 
-The backend now supports the required Appointment commit and simulated-confirmation API. Email/SMS delivery, cancellation, rescheduling, Staff switching, and the Angular Guest experience remain outside this ticket.
+The backend and Angular page now support the required Appointment commit and simulated-confirmation journey. Email/SMS delivery, cancellation, rescheduling, and Staff switching remain outside the MVP. Manual assembled-system evidence remains pending.

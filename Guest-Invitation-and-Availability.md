@@ -35,6 +35,14 @@ Guest Invitation and availability reads use separate bounded in-memory fixed-win
 
 Java 25 Maven verification completed on 2026-11-09 with 63 passing isolated tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover horizon/alignment boundaries, supported inputs, complete-duration overlap removal, half-open adjacency, generic unusable-capability failure, safe Branch/Staff projection, source-keyed rate-limit calls, no-store responses, and response-field privacy. PostgreSQL and another application service were not required.
 
+## Angular Guest experience
+
+The public `/book#token=...` route does not require an Admin or Staff session. Angular reads the fragment capability, immediately replaces the visible/history URL with `/book`, retains the raw value only in page-scoped memory, and sends it only through `X-Invitation-Token`. It displays the allow-listed purpose, names and Branch context, defaults to the Staff-selected duration, and can request any of the six approved durations across the bounded 14-day window.
+
+Only returned slots appear. They are grouped and formatted using the Branch's IANA timezone; missing intervals remain anonymous. Changing duration clears stale selection and refetches availability. An unusable capability removes any previously loaded context and controls instead of leaving a dead form visible.
+
+On 13 November 2026, the isolated Angular suite passed 46 tests across 21 files and the production bundle compiled successfully. Ticket 15 coverage verifies fragment removal, header-only capability transport, bounded availability parameters, Branch-time grouping, duration/default state, separate Idempotency Key transport, and stable-key retry. Manual review through rebuilt Compose remains pending.
+
 ## Current boundary
 
-These read endpoints do not change state. The separate Ticket 10 confirmation command creates the Calendar Reservation and Appointment, consumes the Invitation, and returns simulated confirmation. The Angular Guest journey remains Ticket 15.
+These read endpoints do not change state. The Ticket 10 confirmation command creates the Calendar Reservation and Appointment, consumes the Invitation, and returns simulated confirmation. The Angular Guest journey now connects those boundaries; assembled persistence and conflict evidence remains part of the later Compose walkthrough.
