@@ -37,14 +37,20 @@ Only the SHA-256 token hash is persisted. The raw value is not an entity field a
 
 The activation and revocation commands lock the owned Invitation row before checking and changing state. This prevents two concurrent commands from both completing from the same lifecycle state. The booking command also locks the capability row, and the schema limits an Invitation to at most one Appointment.
 
+## Angular Staff experience
+
+The protected Staff workspace lists capability-free Invitation summaries as responsive cards. Staff can create and edit validated drafts, confirm activation, copy the returned fragment link from a one-time in-memory dialog, and confirm revocation of an unused active Invitation. Draft fields include title, description, Guest display name/email, and one of the six supported default durations.
+
+The activation link is not added to the Invitation store, browser storage, logs, or later list responses. Closing the dialog makes it unavailable to the UI; the recovery path is to revoke the active Invitation and create a replacement draft. Status and timestamps remain recoverable through the safe owner-scoped list.
+
 ## Verification evidence
 
 The isolated backend verification completed on 2026-11-09 with 54 passing tests, executable JAR packaging, and zero Checkstyle violations. Ticket-focused tests cover input normalization, duration and email rejection, draft editing, revocation, URL-safe capability generation and redaction, persisted hash versus returned raw value, repeated activation, safe ownership failure, stale-session rejection, RFC 9457 request validation, the one-time fragment response shape, and `no-store` caching.
 
-No automated test requires PostgreSQL or another application service. Manual authenticated Compose/Swagger verification remains developer-owned and is not claimed here.
+No automated test requires PostgreSQL or another application service. On 13 November 2026, the developer confirmed the rebuilt authenticated Compose experience passed Invitation draft/edit/activation, one-time link presentation, and revocation testing.
 
-The 10 November frontend-handoff verification added owner-scoped list service/controller coverage, including explicit absence of token, hash, and share-link fields, as part of 86 passing isolated backend tests with zero Checkstyle violations.
+The 10 November frontend-handoff verification added owner-scoped list service/controller coverage, including explicit absence of token, hash, and share-link fields, as part of 86 passing isolated backend tests with zero Checkstyle violations. On 13 November, the isolated Angular suite passed 34 tests across 15 files and the production bundle compiled successfully; Ticket 14 coverage includes mocked Invitation transport, lifecycle sorting, and one-time activation-result handling.
 
 ## Current boundary
 
-The active capability exposes approved Guest context and privacy-safe availability through the Ticket 9 read boundary, then may create exactly one Appointment through the Ticket 10 confirmation command. Email delivery and the Angular Staff/Guest experiences remain later work.
+The active capability exposes approved Guest context and privacy-safe availability through the Ticket 9 read boundary, then may create exactly one Appointment through the Ticket 10 confirmation command. The Angular Staff Invitation experience is implemented and manually verified; email delivery remains future work, while the public Angular Guest booking experience is the next unstarted ticket.
