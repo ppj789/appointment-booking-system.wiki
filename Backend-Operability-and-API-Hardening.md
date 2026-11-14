@@ -32,6 +32,10 @@ Spring Security and Nginx provide restrictive content-type, framing, referrer, b
 
 Nginx is the supported public edge in Compose. It overwrites any client-supplied `X-Forwarded-For` chain with the source address it observes, and Spring's native forwarding strategy resolves that trusted value for source-aware controls. A different production proxy topology must establish an equivalent trust boundary instead of accepting arbitrary forwarding headers.
 
+The frontend runtime uses the unprivileged Nginx image, listens on container port `8080`, and runs as its non-root user. Compose publishes that port as the configurable local application port.
+
 ## Current deployment boundary
 
-Shared rate limiting, distributed sessions, metrics, tracing, alerts, hosted TLS, and production backup/restore remain post-MVP evolution. Distributed rate limiting and shared sessions are required before horizontal API scaling.
+Each protected feature has its own bounded in-memory rate-limit table. Expired windows are reclaimed and the oldest active entry is evicted under capacity pressure, preventing traffic against one feature from exhausting every other feature's table. Counters remain local to one backend process and reset on restart.
+
+Shared or gateway-level rate limiting, distributed sessions, metrics, tracing, alerts, hosted TLS, and production backup/restore remain post-MVP evolution. Distributed rate limiting and shared sessions are required before horizontal API scaling.

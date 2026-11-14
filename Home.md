@@ -4,6 +4,7 @@ This wiki documents the product's implemented user journeys, architecture, secur
 
 ## Current documentation
 
+- [[Local Demonstration Walkthrough|Local-Demonstration-Walkthrough]]
 - [[Code Structure|Code-Structure]]
 - [[Database Schema|Database-Schema]]
 - [[Identity and Staff Administration|Identity-and-Staff-Administration]]
